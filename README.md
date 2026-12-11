@@ -57,8 +57,8 @@ Add the screenshots above to `./screenshots/` before publishing.
 
 ### Links
 
-- Solution URL: [GitHub repository](https://github.com/Yahyaball/interactive-card-details-form)
-- Live Site URL: [Add live site URL here](https://your-live-site-url.com)
+- Solution URL: https://github.com/Yahyaball/interactive-card-details-form
+- Live Site URL: https://yahyaball.github.io/interactive-card-details-form/https://yahyaball.github.io/interactive-card-details-form/
 
 ## My process
 
