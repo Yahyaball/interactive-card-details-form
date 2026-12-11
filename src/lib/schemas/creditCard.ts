@@ -53,6 +53,7 @@ export const creditCardForm = z.object({
 		}),
 	cvc: z
 		.string()
+		.min(1, "Can't be blank")
 		.transform(stripNonDigits)
 		.pipe(z.string().regex(/^\d{3,4}$/, 'CVC must be 3 or 4 digits'))
 });
