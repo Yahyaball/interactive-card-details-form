@@ -3,10 +3,11 @@
 		label?: string;
 		placeholder?: string;
 		value?: string;
-		error?: string;
+		error?: string | undefined;
+		invalid?: boolean;
 	}
 
-	let { label, placeholder, error, value = $bindable('') }: Props = $props();
+	let { label, placeholder, error, invalid, value = $bindable('') }: Props = $props();
 
 	const id = $props.id();
 </script>
@@ -20,7 +21,7 @@
 			{id}
 			type="text"
 			{placeholder}
-			aria-invalid={Boolean(error)}
+			aria-invalid={invalid ?? Boolean(error)}
 			aria-describedby={`${id}-error`}
 			class="w-full rounded-lg bg-white px-2 py-1 preset-3 text-purple-950 ring-1 ring-gray-200 outline-none ring-inset placeholder:opacity-25 focus:ring-transparent not-focus:aria-invalid:ring-red-400"
 			bind:value

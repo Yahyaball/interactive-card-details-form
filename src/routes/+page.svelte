@@ -4,13 +4,17 @@
 	import Form from '#lib/components/Form.svelte';
 	import { superForm } from 'sveltekit-superforms';
 
+	function formatCardNumber(v: string) {
+		const digits = v.replace(/\s+/g, '').slice(0, 16);
+		return digits.replace(/(.{4})(?=.)/g, '$1 ');
+	}
 	let cardNumber = $state('');
 	let { data } = $props();
 	console.log(data);
 
-	const { form, enhance, message, errors } = superForm(data.form);
+	const { form, enhance, message, errors } = superForm(data.form, { dataType: 'json' });
 
-	let formatted = $derived(cardNumber.replace(/(.{4})(?=.)/g, '$1 '));
+	const expiryError = $derived($errors.expiry?.month?.[0] ?? $errors.expiry?.year?.[0]);
 </script>
 
 <header
@@ -32,19 +36,45 @@
 		<Form
 			label="Cardholder name"
 			placeholder="e.g. Jane Appleseed"
+			bind:value={$form.cardholderName}
+			error={$errors.cardholderName?.[0]}
+		/>
+		<Form
+			label="Card number"
+			placeholder="e.g. Jane Appleseed"
 			bind:value={
-				() => $form.cardholderName,
+				() => $form.cardNumber,
 				(v) => {
-					$form.cardholderName = v.replace(/\s+/g, '').slice(0, 16);
+					$form.cardNumber = formatCardNumber(v);
 				}
 			}
+			error={$errors.cardNumber?.[0]}
 		/>
-		<Form label="Card number" placeholder="e.g. Jane Appleseed" bind:value={$form.cardNumber} />
-		<Form label="month" placeholder="e.g. Jane Appleseed" bind:value={$form.expiry.month} />
-		<Form label="year" placeholder="e.g. Jane Appleseed" bind:value={$form.expiry.year} />
-		<Form label="cvc" placeholder="e.g. Jane Appleseed" bind:value={$form.cvc} />
+		<Form
+			label="month"
+			placeholder="e.g. Jane Appleseed"
+			bind:value={$form.expiry.month}
+			invalid={Boolean($errors.expiry?.month?.[0])}
+		/>
+		<Form
+			label="year"
+			placeholder="e.g. Jane Appleseed"
+			bind:value={$form.expiry.year}
+			invalid={Boolean($errors.expiry?.year?.[0])}
+		/>
+		<span>{expiryError}</span>
+		<Form
+			label="cvc"
+			placeholder="e.g. Jane Appleseed"
+			bind:value={$form.cvc}
+			error={$errors.cvc?.[0]}
+		/>
 		<button type="submit">Confirm</button>
 	</form>
+
+	{#if $message}
+		<span>{$message}</span>
+	{/if}
 </main>
 
 <style>
