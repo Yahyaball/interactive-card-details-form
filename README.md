@@ -1,118 +1,217 @@
-# Frontend Mentor - Interactive card details form
+# Frontend Mentor - Interactive card details form solution
 
-![Design preview for the Interactive card details form coding challenge](preview.jpg)
+![Svelte](https://img.shields.io/badge/Svelte-%23FF3E00.svg?style=for-the-badge&logo=svelte&logoColor=white)
+![SvelteKit](https://img.shields.io/badge/SvelteKit-%23FF3E00.svg?style=for-the-badge&logo=svelte&logoColor=white)
+![TypeScript](https://img.shields.io/badge/TypeScript-%23007ACC.svg?style=for-the-badge&logo=typescript&logoColor=white)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-%2306B6D4.svg?style=for-the-badge&logo=tailwindcss&logoColor=white)
+![Vite](https://img.shields.io/badge/Vite-%23646CFF.svg?style=for-the-badge&logo=vite&logoColor=white)
+![ESLint](https://img.shields.io/badge/ESLint-%234B3263.svg?style=for-the-badge&logo=eslint&logoColor=white)
+![Zod](https://img.shields.io/badge/zod-%233068b7.svg?style=for-the-badge&logo=zod&logoColor=white)
+![Frontend Mentor](https://img.shields.io/badge/Frontend_Mentor-%233F54A3.svg?style=for-the-badge&logo=frontendmentor&logoColor=white)
 
-## Welcome! 👋
+This is a solution to the [Interactive card details form challenge on Frontend Mentor](https://www.frontendmentor.io/challenges/interactive-card-details-form-XpS8cKZDWw). Frontend Mentor challenges help you improve your coding skills by building realistic projects.
 
-Thanks for checking out this front-end coding challenge.
+## Table of contents
 
-[Frontend Mentor](https://www.frontendmentor.io) challenges help you improve your coding skills by building realistic projects.
+- [Overview](#overview)
+  - [The challenge](#the-challenge)
+  - [Screenshots](#screenshots)
+  - [Links](#links)
+- [My process](#my-process)
+  - [Built with](#built-with)
+  - [What I learned](#what-i-learned)
+  - [Continued development](#continued-development)
+  - [Useful resources](#useful-resources)
+  - [AI Collaboration](#ai-collaboration)
+- [Author](#author)
 
-**To do this challenge, you need a good understanding of HTML, CSS and JavaScript.**
+## Overview
 
-## The challenge
+### The challenge
 
-Your challenge is to build out this interactive card details form and get it looking as close to the design as possible.
+Users should be able to:
 
-You can use any tools you like to help you complete the challenge. So if you've got something you'd like to practice, feel free to give it a go.
-
-Your users should be able to:
-
-- Fill in the form and see the card details update in real-time
+- Fill in the form and see the card details update in real time
 - Receive error messages when the form is submitted if:
   - Any input field is empty
   - The card number, expiry date, or CVC fields are in the wrong format
 - View the optimal layout depending on their device's screen size
 - See hover, active, and focus states for interactive elements on the page
 
-### Want some support on the challenge? 
-
-[Join our community](https://www.frontendmentor.io/community) and ask questions in the **#help** channel.
-
-### Expected behaviour
+Expected behaviour:
 
 - Update the details on the card as the user fills in the fields
 - Validate the form fields when the form is submitted
 - If there are no errors, display the completed state
 - Reset the form when the user clicks "Continue" on the completed state
 
-**⚠️ IMPORTANT ⚠️: When you create the live version of your project, we recommmend giving it a random name for the URL. This is because with it being a fake credit card form, some browsers will open a warning notice before people can access your project. So it's best to name the project something unrelated to credit cards so that browsers don't show the warning to people viewing your project.**
+### Screenshots
 
-## Where to find everything
+| Device  | Viewport | Screenshot                                       |
+| ------- | -------- | ------------------------------------------------ |
+| Mobile  | 375px    | ![Mobile screenshot](./screenshots/mobile.png)   |
+| Tablet  | 768px    | ![Tablet screenshot](./screenshots/tablet.png)   |
+| Desktop | 1440px   | ![Desktop screenshot](./screenshots/desktop.png) |
 
-Your task is to build out the project to the designs inside the `/design` folder. You will find both a mobile and a desktop version of the design.
+Add the screenshots above to `./screenshots/` before publishing.
 
-The designs are in JPG static format. Using JPGs will mean that you'll need to use your best judgment for styles such as `font-size`, `padding` and `margin`.
+### Links
 
-If you would like the Figma design file to inspect the design in more detail, you can [subscribe as a PRO member](https://www.frontendmentor.io/pro).
+- Solution URL: [GitHub repository](https://github.com/Yahyaball/interactive-card-details-form)
+- Live Site URL: [Add live site URL here](https://your-live-site-url.com)
 
-You will find all the required assets in the `/images` folder. The assets are already optimized.
+## My process
 
-There is also a `style-guide.md` file containing the information you'll need, such as color palette and fonts.
+### Built with
 
-## Using AI coding assistants
+- Semantic HTML5 markup
+- CSS custom properties via Tailwind CSS 4 `@theme`
+- Flexbox and mobile-first responsive design
+- [Svelte 5](https://svelte.dev/) - runes (`$state`, `$derived`, `$props`, `$bindable`)
+- [SvelteKit 3](https://svelte.dev/docs/kit) - form actions
+- [TypeScript](https://www.typescriptlang.org/) - type safety
+- [Vite 8](https://vite.dev/) - build tool
+- [Tailwind CSS 4](https://tailwindcss.com/) - styling and design tokens
+- [sveltekit-superforms](https://superforms.rocks/) - form state and server validation
+- [Zod 4](https://zod.dev/) - schema validation (`zod4` adapter)
+- [@poppanator/sveltekit-svg](https://github.com/poppa/sveltekit-svg) - SVGs as components
+- [ESLint](https://eslint.org/) + [Prettier](https://prettier.io/) - linting and formatting
 
-We've included two files to help you if you're using AI coding assistants (like Claude, GitHub Copilot, Cursor, etc.) while working on this challenge:
+### What I learned
 
-- `AGENTS.md` - Contains detailed instructions for AI assistants on how to help you with this challenge. It's tailored to this challenge's difficulty level, so the AI will provide guidance appropriate to your learning stage—offering more support for beginner challenges and encouraging more independence on advanced ones.
-- `CLAUDE.md` - A pointer file that directs Claude-based tools to the AGENTS.md instructions.
+#### 1. Nested form data needs `dataType: 'json'` and `use:enhance`
 
-**How to use them:** You don't need to do anything! These files are automatically detected by most AI coding tools. The AI will read them and adjust its behavior to be a better learning partner—guiding you toward solutions rather than just giving you the answers.
+The expiry date is a nested object (`expiry.month`, `expiry.year`). With Superforms' default form encoding, `superValidate` throws when it reaches the object and tells you to switch data type. That was a 500 on first load:
 
-**Note:** These files are designed to help you *learn*, not to do the work for you. The AI is instructed to ask questions, give hints, and explain concepts rather than writing complete solutions.
+```
+Object found in form field "expiry". Set the dataType option to "json" and add use:enhance to use nested data structures.
+```
 
-## Building your project
+The fix is a one-line option, but both halves matter — JSON without `use:enhance` (or vice versa) does not work:
 
-Feel free to use any workflow that you feel comfortable with. Below is a suggested process, but do not feel like you need to follow these steps:
+```ts
+const { form, enhance, message, errors, reset } = superForm(data.form, {
+	dataType: 'json',
+	resetForm: false,
+	autoFocusOnError: true
+});
+```
 
-1. Initialize your project as a public repository on [GitHub](https://github.com/). Creating a repo will make it easier to share your code with the community if you need help. If you're not sure how to do this, [have a read-through of this Try Git resource](https://try.github.io/).
-2. Configure your repository to publish your code to a web address. This will also be useful if you need some help during a challenge as you can share the URL for your project with your repo URL. There are a number of ways to do this, and we provide some recommendations below.
-3. Look through the designs to start planning out how you'll tackle the project. This step is crucial to help you think ahead for CSS classes to create reusable styles.
-4. Before adding any styles, structure your content with HTML. Writing your HTML first can help focus your attention on creating well-structured content.
-5. Write out the base styles for your project, including general content styles, such as `font-family` and `font-size`.
-6. Start adding styles to the top of the page and work down. Only move on to the next section once you're happy you've completed the area you're working on.
+#### 2. Validate raw input before normalizing it
 
-## Deploying your project
+My first card-number schema ran `.transform()` before `.pipe()`, so it stripped every non-digit and then checked the result. `abcd4242424242424242` passed as a valid card number. The input was "normalized" into correctness instead of rejected.
 
-As mentioned above, there are many ways to host your project for free. Our recommended hosts are:
+The fix is to validate the raw value first, then transform only the valid output:
 
-- [GitHub Pages](https://pages.github.com/)
-- [Vercel](https://vercel.com/)
-- [Netlify](https://www.netlify.com/)
+```ts
+cardNumber: z.string()
+	.trim()
+	.superRefine((val, ctx) => {
+		if (!val) {
+			ctx.addIssue({ code: 'custom', message: "Can't be blank" });
+			return;
+		}
+		if (/[^\d\s]/.test(val)) {
+			ctx.addIssue({ code: 'custom', message: 'Wrong format, numbers only' });
+			return;
+		}
+		if (!/^\d{16}$/.test(val.replace(/\s+/g, ''))) {
+			ctx.addIssue({ code: 'custom', message: 'Wrong format, numbers only' });
+		}
+	})
+	.transform((val) => val.replace(/\s+/g, ''))
+	.default('');
+```
 
-You can host your site using one of these solutions or any of our other trusted providers. [Read more about our recommended and trusted hosts](https://www.frontendmentor.io/guides/hosting-your-solution).
+Same idea for the CVC: reject letters, do not quietly delete them.
 
-## Create a custom `README.md`
+#### 3. A transformed field needs an explicit default
 
-We strongly recommend overwriting this `README.md` with a custom one. We've provided a template inside the [`README-template.md`](./README-template.md) file in this starter code.
+After adding `.transform()` to the card number, the page started returning 500 with:
 
-The template provides a guide for what to add. A custom `README` will help you explain your project and reflect on your learnings. Please feel free to edit our template as much as you like.
+```
+TypeError: Cannot read properties of undefined (reading 'replace')
+```
 
-Once you've added your information to the template, delete this file and rename the `README-template.md` file to `README.md`. That will make it show up as your repository's README file.
+The form data from `superValidate` had `cardNumber: undefined`; the transform wrapper hid the automatic string default. `.default('')` on the transformed schema gave Superforms the value it needed on first render.
 
-## Submitting your solution
+#### 4. Keep the success state out of the form, and move focus intentionally
 
-Submit your solution on the platform for the rest of the community to see. Follow our ["Complete guide to submitting solutions"](https://www.frontendmentor.io/guides/how-to-submit-solutions) for tips on how to do this.
+The thank-you screen is not a form, so it now lives outside `<form>`. The heading gets focus when it appears, and `aria-describedby` points to the confirmation text so a screen reader hears both:
 
-Remember, if you're looking for feedback on your solution, be sure to ask questions when submitting it. The more specific and detailed you are with your questions, the higher the chance you'll get valuable feedback from the community.
+```svelte
+<h1 use:focusOnMount aria-describedby="success-message" class="preset-1 uppercase" tabindex="-1">
+	Thank you!
+</h1>
+<p id="success-message" class="preset-3 text-gray-400">{$message}</p>
+```
 
-## Sharing your solution
+Do not put `role="status"` on the `<h1>` to get an announcement — it overrides the heading role. Focus plus `aria-describedby` is enough.
 
-There are multiple places you can share your solution:
+#### 5. Keep the live region mounted
 
-1. Share your solution page in the **#finished-projects** channel of the [community](https://www.frontendmentor.io/community).
-2. Share on [X (formerly Twitter)](https://x.com/frontendmentor) and mention **@frontendmentor**, including the repo and live URLs in your post. We'd love to take a look at what you've built and help share it around.
-3. Share your solution on [LinkedIn](https://www.linkedin.com/company/frontend-mentor/).
-4. Blog about your experience building your project. Writing about your workflow, technical choices, and talking through your code is a brilliant way to reinforce what you've learned. Great platforms to write on are [dev.to](https://dev.to/), [Hashnode](https://hashnode.com/), and [CodeNewbie](https://community.codenewbie.org/).
+Field errors used `hidden` when empty, which is `display: none` and removes the `role="alert"` element from the accessibility tree. Then the first error has no live region to announce into. Using `sr-only` when empty keeps it mounted without taking up space:
 
-We provide templates to help you share your solution once you've submitted it on the platform. Please do edit them and include specific questions when you're looking for feedback.
+```svelte
+<span role="alert" class={['preset-6 text-red-400', error ? '' : 'sr-only']}>
+	{error}
+</span>
+```
 
-The more specific you are with your questions, the more likely it is that another member of the community will give you feedback.
+`aria-describedby` still connects the input to the message.
 
-## Got feedback for us?
+#### 6. Autofill tokens are part of accessibility
 
-We love receiving feedback! We're always looking to improve our challenges and our platform. So if you have anything you'd like to mention, please email hi[at]frontendmentor[dot]io.
+The five fields now carry `autocomplete="cc-name"`, `cc-number`, `cc-exp-month`, `cc-exp-year`, and `cc-csc`, plus `aria-required="true"`. I used `aria-required` instead of `required` so the browser's native validation does not replace the custom error messages.
 
-This challenge is completely free. Please share it with anyone who will find it useful for practice.
+#### 7. Tailwind's spacing scale is relative to `--spacing`
 
-**Have fun building!** 🚀
+The theme sets `--spacing: 0.5rem`, so `gap-4` is `2rem` (32px), not 16px. The card overlap, the form spacing, and the vertical centering all line up once the scale is read correctly. On desktop the cards intentionally overflow the purple panel, and the form column is positioned from the design rather than eyeballed.
+
+### Continued development
+
+- **Contrast pass** — the design's `#ff5050` error text is 3.22:1 on white and `#adb5be` success text is 2.07:1; both are below WCAG AA for small text. I kept the palette for design fidelity, but a darker red (`#d32f2f`) and gray (`#4b5563`) would pass.
+- **Automated accessibility tests** — add `vitest-axe` or Playwright checks so heading/ARIA regressions are caught without a manual screen-reader pass.
+- **Screenshot tests** — Playwright at 375/768/1440 would also keep the responsive layout honest.
+- **Client-side validation** — Superforms `validators` could remove the round trip for obvious empty fields; the server action remains the source of truth.
+- **Adapter choice** — `adapter-auto` locally; pin `adapter-vercel`, `adapter-netlify`, or `adapter-node` for the deploy target. A static host needs the server action replaced with client-side validation.
+
+### Useful resources
+
+- [Superforms: Nested data](https://superforms.rocks/concepts/nested-data) - why `dataType: 'json'` and `use:enhance` go together.
+- [Superforms: `resetForm`](https://superforms.rocks/concepts/enhance#resetform) - the difference between resetting automatically and calling `reset()`.
+- [Superforms API](https://superforms.rocks/api#superform-options) - `autoFocusOnError`, `resetForm`, and the other form options.
+- [Zod: `superRefine`](https://zod.dev/api#superrefine) - custom, path-aware issues.
+- [Zod: `transform`](https://zod.dev/api#transform) - why order matters.
+- [Tailwind CSS 4: `@theme`](https://tailwindcss.com/docs/theme) - custom tokens and the spacing scale.
+- [WCAG 2.2: Contrast (Minimum)](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html) - the 4.5:1 rule and why the design colors fall short.
+- [MDN: `autocomplete`](https://developer.mozilla.org/en-US/docs/Web/HTML/Attributes/autocomplete) - `cc-*` tokens for payment fields.
+- [WAI-ARIA APG: Alert pattern](https://www.w3.org/WAI/ARIA/apg/patterns/alert/) - when `role="alert"` announces.
+
+### AI Collaboration
+
+**Tool:** [opencode](https://opencode.ai) (`deepseek-v4.1-flash-free`) as a paired mentor.
+
+**How I used it:**
+
+- **Concept coaching** — why nested data needs JSON, why a Zod transform runs after validation, what `aria-required` changes compared with `required`.
+- **Debugging loops** — 500 on first load → `dataType: 'json'`; `cardNumber: undefined` → `.default('')`; letters passing validation → validate before transform; desktop cards in the wrong place → measured the design and read the `--spacing` scale.
+- **Audits** — a full pass for bugs, accessibility, and layout before deploy (heading semantics, live regions, focus after reset, contrast math, autofill tokens).
+- **Verification** — `svelte-check`, `eslint`, Prettier, a production build, and real POST requests against the action.
+
+**What worked:**
+
+- **One instruction → one checkpoint.** Each fix ended with a clean check before the next.
+- **Reproduce, then fix.** Seeing the actual SSR error and the form payload (`cardNumber: undefined`) beat guessing at why the page was blank.
+- **Learner does the typing.** Hints first, code written by me — the schema order and the focus flow are decisions I can explain.
+
+**What didn't:**
+
+- Asking for a full solution up front — the validation bug only made sense after I saw the transform order.
+- Skipping the design measurements — the first desktop positioning looked plausible but was off; the image and the spacing scale settled it.
+
+**Rule of thumb I'd keep:** treat AI output as a _hypothesis_. `svelte-check`, `eslint`, a production build, and a real screen reader are the judges.
+
+## Author
+
+- Frontend Mentor - [@Yahyaball](https://www.frontendmentor.io/profile/Yahyaball)
