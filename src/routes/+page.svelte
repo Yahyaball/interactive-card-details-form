@@ -1,7 +1,9 @@
 <script lang="ts">
+	import Button from '#lib/components/Button.svelte';
 	import CardBack from '#lib/components/CardBack.svelte';
 	import CardFront from '#lib/components/CardFront.svelte';
 	import Form from '#lib/components/Form.svelte';
+	import { untrack } from 'svelte';
 	import { superForm } from 'sveltekit-superforms';
 
 	function formatCardNumber(v: string) {
@@ -10,9 +12,11 @@
 	}
 	let cardNumber = $state('');
 	let { data } = $props();
-	console.log(data);
 
-	const { form, enhance, message, errors } = superForm(data.form, { dataType: 'json' });
+	const { form, enhance, message, errors } = superForm(
+		untrack(() => data.form),
+		{ dataType: 'json' }
+	);
 
 	const expiryError = $derived($errors.expiry?.month?.[0] ?? $errors.expiry?.year?.[0]);
 </script>
@@ -32,7 +36,7 @@
 	</div>
 </header>
 <main class="mt-[91px]">
-	<form use:enhance method="POST">
+	<form use:enhance method="POST" class="flex flex-col gap-3 px-3">
 		<Form
 			label="Cardholder name"
 			placeholder="e.g. Jane Appleseed"
@@ -50,26 +54,42 @@
 			}
 			error={$errors.cardNumber?.[0]}
 		/>
-		<Form
-			label="month"
-			placeholder="e.g. Jane Appleseed"
-			bind:value={$form.expiry.month}
-			invalid={Boolean($errors.expiry?.month?.[0])}
-		/>
-		<Form
-			label="year"
-			placeholder="e.g. Jane Appleseed"
-			bind:value={$form.expiry.year}
-			invalid={Boolean($errors.expiry?.year?.[0])}
-		/>
-		<span>{expiryError}</span>
-		<Form
-			label="cvc"
-			placeholder="e.g. Jane Appleseed"
-			bind:value={$form.cvc}
-			error={$errors.cvc?.[0]}
-		/>
-		<button type="submit">Confirm</button>
+		<div class="flex gap-3">
+			<div class="flex-3/5">
+				<fieldset>
+					<legend class="pb-1 preset-5 uppercase">Exp. date (MM/YY)</legend>
+					<div class="flex flex-col gap-1">
+						<div class="flex gap-1">
+							<Form
+								label="month"
+								placeholder="e.g. Jane Appleseed"
+								bind:value={$form.expiry.month}
+								invalid={Boolean($errors.expiry?.month?.[0])}
+								hideLabel
+								customId="expiry-error"
+							/>
+							<Form
+								label="year"
+								placeholder="e.g. Jane Appleseed"
+								bind:value={$form.expiry.year}
+								invalid={Boolean($errors.expiry?.year?.[0])}
+								hideLabel
+								customId="expiry-error"
+							/>
+						</div>
+						<span role="alert" class="preset-6 text-red-400" id="expiry-error">{expiryError}</span>
+					</div>
+				</fieldset>
+			</div>
+			<Form
+				label="cvc"
+				placeholder="e.g. Jane Appleseed"
+				bind:value={$form.cvc}
+				error={$errors.cvc?.[0]}
+				class="flex-2/5"
+			/>
+		</div>
+		<Button type="submit">Confirm</Button>
 	</form>
 
 	{#if $message}
