@@ -2,9 +2,13 @@
 	import CardBack from '#lib/components/CardBack.svelte';
 	import CardFront from '#lib/components/CardFront.svelte';
 	import Form from '#lib/components/Form.svelte';
+	import { superForm } from 'sveltekit-superforms';
 
-	let cardholderName = $state('');
 	let cardNumber = $state('');
+	let { data } = $props();
+	console.log(data);
+
+	const { form, enhance, message, errors } = superForm(data.form);
 
 	let formatted = $derived(cardNumber.replace(/(.{4})(?=.)/g, '$1 '));
 </script>
@@ -24,18 +28,22 @@
 	</div>
 </header>
 <main class="mt-[91px]">
-	<form>
+	<form use:enhance method="POST">
 		<Form
 			label="Cardholder name"
 			placeholder="e.g. Jane Appleseed"
 			bind:value={
-				() => formatted,
+				() => $form.cardholderName,
 				(v) => {
-					cardNumber = v.replace(/\s+/g, '').slice(0, 16);
+					$form.cardholderName = v.replace(/\s+/g, '').slice(0, 16);
 				}
 			}
-			error="Wrong format, characters only."
 		/>
+		<Form label="Card number" placeholder="e.g. Jane Appleseed" bind:value={$form.cardNumber} />
+		<Form label="month" placeholder="e.g. Jane Appleseed" bind:value={$form.expiry.month} />
+		<Form label="year" placeholder="e.g. Jane Appleseed" bind:value={$form.expiry.year} />
+		<Form label="cvc" placeholder="e.g. Jane Appleseed" bind:value={$form.cvc} />
+		<button type="submit">Confirm</button>
 	</form>
 </main>
 
