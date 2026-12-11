@@ -27,6 +27,7 @@
 		rgba(97, 5, 149, 1) 100%
 	);
 	--font-space-grotesk: 'Space Grotesk', sans-serif;
+	--spacing: 0.5rem;
 }
 
 @utility preset-1 {
