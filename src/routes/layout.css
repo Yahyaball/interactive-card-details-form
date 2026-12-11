@@ -6,5 +6,53 @@
 }
 
 @theme {
+	--color-white: #ffffff;
+	--color-black: #000000;
+	--color-gray-950: #2f2f2f;
+	--color-gray-400: #adb5be;
+	--color-gray-200: #dfdee0;
+	--color-purple-950: #21092f;
+	--color-purple-500: #d53aff;
+	--color-orange-400: #ff834a;
+	--color-blue-400: #47a2ff;
+	--color-red-400: #ff5050;
+	--background-image-gradient-1: linear-gradient(
+		180deg,
+		rgba(255, 255, 255, 1) 0%,
+		rgba(210, 211, 217, 1) 100%
+	);
+	--background-image-gradient-2: linear-gradient(
+		180deg,
+		rgba(99, 72, 254, 1) 0%,
+		rgba(97, 5, 149, 1) 100%
+	);
 	--font-space-grotesk: 'Space Grotesk', sans-serif;
+}
+
+@utility preset-1 {
+	@apply font-space-grotesk text-[1.75rem]/[130%] font-medium tracking-[0.21875rem];
+}
+
+@utility preset-2 {
+	@apply font-space-grotesk text-lg/[130%] font-medium tracking-[0.15625rem];
+}
+
+@utility preset-3 {
+	@apply font-space-grotesk text-lg/[130%] font-medium;
+}
+
+@utility preset-4 {
+	@apply font-space-grotesk text-sm/[130%] font-medium tracking-[0.125rem];
+}
+
+@utility preset-5 {
+	@apply font-space-grotesk text-xs/[125%] font-medium tracking-[0.125rem];
+}
+
+@utility preset-6 {
+	@apply font-space-grotesk text-xs/[125%] font-medium;
+}
+
+@utility preset-7 {
+	@apply font-space-grotesk text-[0.5625rem]/[125%] font-medium tracking-[0.078125rem];
 }
