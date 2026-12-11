@@ -10,6 +10,18 @@
 		invalid?: boolean;
 		hideLabel?: boolean;
 		customId?: string;
+		maxlength?: number;
+		inputmode?:
+			| 'none'
+			| 'text'
+			| 'tel'
+			| 'url'
+			| 'email'
+			| 'numeric'
+			| 'decimal'
+			| 'search'
+			| null
+			| undefined;
 	}
 
 	let {
@@ -20,6 +32,8 @@
 		invalid,
 		hideLabel,
 		customId,
+		maxlength,
+		inputmode,
 		value = $bindable('')
 	}: Props = $props();
 
@@ -33,6 +47,8 @@
 	<div class="inline-block rounded-lg bg-transparent p-px focus-within:bg-gradient-2">
 		<input
 			{id}
+			{maxlength}
+			{inputmode}
 			type="text"
 			{placeholder}
 			aria-invalid={invalid ?? Boolean(error)}
