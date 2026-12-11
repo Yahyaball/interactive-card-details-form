@@ -1,18 +1,38 @@
 import { z } from 'zod';
 
-const stripNonDigits = (val: string) => val.replace(/\D/g, '');
+const cardholderNamePattern = /^[\p{L}\p{M}]+(?:[ '\-.][\p{L}\p{M}]+)*\.?$/u;
 
 export const creditCardForm = z.object({
 	cardholderName: z
 		.string()
 		.trim()
-		.min(1, "Can't be blank")
-		.regex(/^[\p{L}\p{M}]+(?:[ '\-.][\p{L}\p{M}]+)*\.?$/u, 'Wrong format, characters only'),
+		.superRefine((val, ctx) => {
+			if (!val) {
+				ctx.addIssue({ code: 'custom', message: "Can't be blank" });
+				return;
+			}
+			if (!cardholderNamePattern.test(val)) {
+				ctx.addIssue({ code: 'custom', message: 'Wrong format, characters only' });
+			}
+		}),
 	cardNumber: z
 		.string()
-		.min(1, "Can't be blank")
-		.transform(stripNonDigits)
-		.pipe(z.string().regex(/^\d{16}$/, 'Wrong format, numbers only')),
+		.trim()
+		.superRefine((val, ctx) => {
+			if (!val) {
+				ctx.addIssue({ code: 'custom', message: "Can't be blank" });
+				return;
+			}
+			if (/[^\d\s]/.test(val)) {
+				ctx.addIssue({ code: 'custom', message: 'Wrong format, numbers only' });
+				return;
+			}
+			if (!/^\d{16}$/.test(val.replace(/\s+/g, ''))) {
+				ctx.addIssue({ code: 'custom', message: 'Wrong format, numbers only' });
+			}
+		})
+		.transform((val) => val.replace(/\s+/g, ''))
+		.default(''),
 	expiry: z
 		.object({
 			month: z.string().trim(),
@@ -53,7 +73,14 @@ export const creditCardForm = z.object({
 		}),
 	cvc: z
 		.string()
-		.min(1, "Can't be blank")
-		.transform(stripNonDigits)
-		.pipe(z.string().regex(/^\d{3,4}$/, 'CVC must be 3 or 4 digits'))
+		.trim()
+		.superRefine((val, ctx) => {
+			if (!val) {
+				ctx.addIssue({ code: 'custom', message: "Can't be blank" });
+				return;
+			}
+			if (!/^\d{3,4}$/.test(val)) {
+				ctx.addIssue({ code: 'custom', message: 'CVC must be 3 or 4 digits' });
+			}
+		})
 });
