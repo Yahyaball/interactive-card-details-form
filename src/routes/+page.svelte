@@ -1,6 +1,12 @@
 <script lang="ts">
 	import CardBack from '#lib/components/CardBack.svelte';
 	import CardFront from '#lib/components/CardFront.svelte';
+	import Form from '#lib/components/Form.svelte';
+
+	let cardholderName = $state('');
+	let cardNumber = $state('');
+
+	let formatted = $derived(cardNumber.replace(/(.{4})(?=.)/g, '$1 '));
 </script>
 
 <header
@@ -17,6 +23,21 @@
 		/>
 	</div>
 </header>
+<main class="mt-[91px]">
+	<form>
+		<Form
+			label="Cardholder name"
+			placeholder="e.g. Jane Appleseed"
+			bind:value={
+				() => formatted,
+				(v) => {
+					cardNumber = v.replace(/\s+/g, '').slice(0, 16);
+				}
+			}
+			error="Wrong format, characters only."
+		/>
+	</form>
+</main>
 
 <style>
 	@reference "./layout.css";
