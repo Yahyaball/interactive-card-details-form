@@ -14,20 +14,22 @@
 		return digits.replace(/(.{4})(?=.)/g, '$1 ');
 	}
 
+	let cardholderInput = $state<HTMLInputElement>();
+	let isSubmitted = $state(false);
+
 	const { form, enhance, message, errors, reset } = superForm(defaults(zod4(creditCardForm)), {
 		SPA: true,
 		validators: zod4(creditCardForm),
 		dataType: 'json',
 		resetForm: false,
+		invalidateAll: false,
 		autoFocusOnError: true,
 		onUpdate({ form }) {
 			if (form.valid) {
-				$message = "We've added your card details";
+				isSubmitted = true;
 			}
 		}
 	});
-
-	let cardholderInput = $state<HTMLInputElement>();
 
 	const expiryError = $derived($errors.expiry?.month?.[0] ?? $errors.expiry?.year?.[0]);
 
@@ -36,6 +38,7 @@
 	}
 
 	async function handleReset() {
+		isSubmitted = false;
 		reset();
 		await tick();
 		cardholderInput?.focus();
@@ -60,7 +63,7 @@
 	class="mt-[5.6875rem] flex justify-center pb-4 md:mt-[9.0625rem] lg:mt-0 lg:flex-2/3 lg:items-center lg:justify-start lg:pb-0 lg:pl-[25%]"
 >
 	<div class="w-[clamp(20.438rem,17.098rem+14.249vw,23.938rem)]">
-		{#if $message}
+		{#if isSubmitted}
 			<div class="flex flex-col items-center gap-4">
 				<Complete aria-hidden="true" class="size-10" />
 				<div class="flex w-full flex-col gap-6 text-center">
@@ -73,7 +76,7 @@
 						>
 							Thank you!
 						</h1>
-						<p id="success-message" class="preset-3 text-gray-400">{$message}</p>
+						<p id="success-message" class="preset-3 text-gray-400">We've added your card details</p>
 					</div>
 					<Button type="button" onclick={handleReset} class="w-full">Continue</Button>
 				</div>
@@ -94,7 +97,7 @@
 					label="Card number"
 					placeholder="e.g. 1234 5678 9123 0000"
 					bind:value={
-						() => $form.cardNumber,
+						() => formatCardNumber($form.cardNumber),
 						(v) => {
 							$form.cardNumber = formatCardNumber(v);
 						}
