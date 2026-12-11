@@ -4,21 +4,28 @@
 	import CardBack from '#lib/components/CardBack.svelte';
 	import CardFront from '#lib/components/CardFront.svelte';
 	import Form from '#lib/components/Form.svelte';
-	import { tick, untrack } from 'svelte';
-	import { superForm } from 'sveltekit-superforms';
-	import type { PageProps } from './$types';
+	import { tick } from 'svelte';
+	import { creditCardForm } from '#lib/schemas/creditCard.ts';
+	import { defaults, superForm } from 'sveltekit-superforms';
+	import { zod4 } from 'sveltekit-superforms/adapters';
 
 	function formatCardNumber(v: string) {
 		const digits = v.replace(/\s+/g, '').slice(0, 16);
 		return digits.replace(/(.{4})(?=.)/g, '$1 ');
 	}
 
-	let { data }: PageProps = $props();
-
-	const { form, enhance, message, errors, reset } = superForm(
-		untrack(() => data.form),
-		{ dataType: 'json', resetForm: false, autoFocusOnError: true }
-	);
+	const { form, enhance, message, errors, reset } = superForm(defaults(zod4(creditCardForm)), {
+		SPA: true,
+		validators: zod4(creditCardForm),
+		dataType: 'json',
+		resetForm: false,
+		autoFocusOnError: true,
+		onUpdate({ form }) {
+			if (form.valid) {
+				$message = "We've added your card details";
+			}
+		}
+	});
 
 	let cardholderInput = $state<HTMLInputElement>();
 
